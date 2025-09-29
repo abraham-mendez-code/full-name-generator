@@ -10,10 +10,12 @@ public class FullNameApplication {
     static Scanner userInput = new Scanner (System.in);
 
     // Regex to find one or more digits or one or more horizontal whitespace
-    static String digits ="^[a-zA-Z- ]+$";
+    static String regexFirstLast ="^[A-Za-z](?:[A-Za-z -]*[A-Za-z])?$";
+    static String regexMiddleSuffix = "^(?:\r?\n|$|[A-Za-z](?:[A-Za-z -]*[A-Za-z])?)$";
 
     // Compile the regular expression
-    static Pattern pattern = Pattern.compile(digits);
+    static Pattern patternFirstLast = Pattern.compile(regexFirstLast);
+    static Pattern patternMiddleSuffix = Pattern.compile((regexMiddleSuffix));
 
 
     public static void main(String[] args) {
@@ -25,8 +27,19 @@ public class FullNameApplication {
     }
 
     // Check if the input string is valid (no white space or numbers)
-    public static boolean isValidInput(String input) {
-        Matcher matcher = pattern.matcher(input);
+    public static boolean validFirstLast(String input) {
+        Matcher matcher = patternFirstLast.matcher(input);
+
+        if (matcher.find()) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+    public static boolean validMiddleSuffix(String input) {
+        Matcher matcher = patternMiddleSuffix.matcher(input);
 
         if (matcher.find()) {
             return true;
@@ -46,9 +59,9 @@ public class FullNameApplication {
             System.out.println("Enter your first name: ");
             input = userInput.nextLine().trim();
 
-            validated = isValidInput(input);
+            validated = validFirstLast(input);
 
-            if (!validated || input.isEmpty()) {
+            if (!validated) {
                 System.out.println("Invalid entry. your first name cannot contain numbers, special characters or be blank.");
             }
 
@@ -65,9 +78,9 @@ public class FullNameApplication {
         while (validated != true){
 
             System.out.println("Enter your middle name: ");
-            input = userInput.nextLine().trim();
+            input = userInput.nextLine();
 
-            validated = isValidInput(input);
+            validated = validMiddleSuffix(input);
 
             if (!validated) {
                 System.out.println("Invalid entry, cannot contain numbers or special characters.");
@@ -93,7 +106,7 @@ public class FullNameApplication {
             System.out.println("Enter your last name: ");
             input = userInput.nextLine().trim();
 
-            validated = isValidInput(input);
+            validated = validFirstLast(input);
 
             if (!validated) {
                 System.out.println("Invalid entry, your last name cannot contain numbers, special characters or be blank.");
@@ -114,7 +127,7 @@ public class FullNameApplication {
             System.out.println("Enter your suffix: ");
             input = userInput.nextLine().trim();
 
-            validated = isValidInput(input);
+            validated = validMiddleSuffix(input);
 
             if (!validated) {
                 System.out.println("Invalid entry, cannot contain numbers or special characters.");
